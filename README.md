@@ -13,6 +13,29 @@ Serveur MCP (lecture seule) qui connecte Claude à Pronote via l'ENT Val-de-Marn
    tape ton mot de passe ENT : la page affiche l'adresse du connecteur.
 4. Sur claude.ai : Paramètres → Connecteurs → Ajouter un connecteur personnalisé → colle l'adresse.
 
+## Variante : sur le téléphone avec Termux
+
+Utile si l'ENT bloque les serveurs comme Render : la connexion part alors de ton téléphone.
+
+1. Installe **Termux** depuis F-Droid (la version du Play Store n'est plus à jour).
+2. Dans Termux :
+   ```
+   pkg update && pkg install -y python git cloudflared rust clang binutils
+   git clone https://github.com/maloutemsc-bot/pronote-mcp
+   cd pronote-mcp
+   pip install -r requirements.txt
+   ```
+   (`pip install` peut prendre 10 à 20 min la première fois : il compile certains paquets.)
+3. Lance `bash termux.sh`. La première fois, il demande l'adresse Pronote, l'ENT (Entrée pour
+   `ent_94`), l'identifiant et le mot de passe, et les garde dans `~/.pronote-mcp.env`.
+   `bash termux.sh --reset` pour les ressaisir.
+4. Colle l'adresse affichée dans Claude (Paramètres → Connecteurs). Elle **change à chaque
+   lancement** : mets-la à jour dans le connecteur.
+
+Termux doit rester ouvert (le script empêche la mise en veille de Termux ; désactive aussi
+l'optimisation de batterie pour Termux dans les réglages Android).
+Pour relancer plus tard : `cd pronote-mcp && git pull && bash termux.sh`.
+
 ## Outils
 
 | Outil | Rôle |
