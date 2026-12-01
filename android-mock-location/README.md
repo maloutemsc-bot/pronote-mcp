@@ -13,6 +13,8 @@ Appli Android de position fictive qui **reste active jusqu'à ce que tu la désa
 2. L'installer (autoriser les sources inconnues si demandé).
 3. Options développeur → **Sélectionner une application de position fictive** → *Position Fixe*.
 4. Dans l'appli : bouton **Ignorer l'optimisation de batterie** (important sur Xiaomi/Samsung/Huawei ; sur certaines marques, mettre aussi l'appli en « Pas de restriction » / « Démarrage auto »).
-5. Coller les coordonnées (ex. `48.8584, 2.2945`, copiées depuis Google Maps) → **Activer**.
+5. Toucher la carte (ou chercher une ville / coller des coordonnées dans la barre de recherche ; le marqueur se déplace aussi en le glissant après un appui long) → **Activer ici**.
+
+Carte : OpenStreetMap via osmdroid, recherche via Nominatim (Internet requis pour la carte et la recherche, pas pour garder la position).
 
 Pour arrêter : bouton **Désactiver** dans l'appli.
