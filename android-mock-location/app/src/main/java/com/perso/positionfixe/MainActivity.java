@@ -20,6 +20,7 @@ import android.widget.Toast;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.osmdroid.config.Configuration;
+import org.osmdroid.config.IConfigurationProvider;
 import org.osmdroid.events.MapEventsReceiver;
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
 import org.osmdroid.util.GeoPoint;
@@ -49,7 +50,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         // osmdroid : cache des tuiles dans le stockage privé de l'appli (aucune permission de stockage requise).
-        Configuration conf = Configuration.getInstance();
+        IConfigurationProvider conf = Configuration.getInstance();
         conf.load(this, getSharedPreferences("osmdroid", Context.MODE_PRIVATE));
         conf.setUserAgentValue(USER_AGENT);
         conf.setOsmdroidBasePath(getFilesDir());
