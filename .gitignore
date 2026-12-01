@@ -1,3 +1,5 @@
 __pycache__/
 .env
 *.log
+android-mock-location/**/build/
+android-mock-location/.gradle/

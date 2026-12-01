@@ -1,0 +1,51 @@
+name: Build Position Fixe (APK)
+
+on:
+  push:
+    paths:
+      - 'android-mock-location/**'
+      - '.github/workflows/android-mock-location.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+
+      - name: Compiler l'APK
+        working-directory: android-mock-location
+        run: gradle assembleDebug --no-daemon
+
+      - name: Renommer
+        run: cp android-mock-location/app/build/outputs/apk/debug/app-debug.apk PositionFixe.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PositionFixe-apk
+          path: PositionFixe.apk
+
+      - name: Publier dans la release "position-fixe-latest"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete position-fixe-latest --cleanup-tag --yes || true
+          gh release create position-fixe-latest PositionFixe.apk \
+            --target "${{ github.sha }}" \
+            --title "Position Fixe (dernier build)" \
+            --notes "APK compilé automatiquement depuis ${{ github.ref_name }} (${{ github.sha }})." \
+            --prerelease
